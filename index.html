@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KARENSETTINGS V1</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+        
+        body {
+            background: #000;
+            color: #e0e0e0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Elegant black gradient background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(30, 30, 60, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(60, 30, 60, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(30, 60, 90, 0.3) 0%, transparent 50%);
+            z-index: -1;
+            animation: backgroundMove 30s ease-in-out infinite;
+        }
+        
+        @keyframes backgroundMove {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-30px, -30px) scale(1.05); }
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 420px;
+            background: rgba(20, 20, 20, 0.9);
+            border-radius: 30px;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            margin-top: 50px;
+            animation: slideIn 0.8s ease-out;
+            transition: all 0.5s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .logo {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .logo h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #4a4a4a, #6a6a6a, #4a4a4a);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            animation: gradientShift 4s ease-in-out infinite;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .logo p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1rem;
+            letter-spacing: 1px;
+            animation: fadeIn 1s ease-out 0.4s both;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .device-info {
+            background: rgba(30, 30, 30, 0.6);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 35px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            animation: fadeInUp 1s ease-out 0.6s both;
+            transition: all 0.3s ease;
+        }
+        
+        .device-info:hover {
+            background: rgba(40, 40, 40, 0.6);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .device-info h3 {
+            color: #888;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            opacity: 0;
+            animation: slideInLeft 0.5s ease-out forwards;
+        }
+        
+        .info-row:nth-child(2) { animation-delay: 0.7s; }
+        .info-row:nth-child(3) { animation-delay: 0.8s; }
+        .info-row:nth-child(4) { animation-delay: 0.9s; }
+        .info-row:nth-child(5) { animation-delay: 1s; }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .info-label {
+            color: rgba(255, 255, 255, 0.5);
+            font-weight: 500;
+        }
+        
+        .info-value {
+            color: #fff;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+        
+        .device-icon {
+            font-size: 1.5rem;
+            margin-right: 8px;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        
+        .jailbreak-btn {
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(45deg, #2a2a2a, #3a3a3a);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 
+                0 4px 15px rgba(0, 0, 0, 0.4),
+                0 0 30px rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 1s ease-out 1.2s both;
+        }
+        
+        .jailbreak-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+        
+        .jailbreak-btn:hover::before {
+            left: 100%;
+        }
+        
+        .jailbreak-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 
+                0 8px 25px rgba(0, 0, 0, 0.5),
+                0 0 40px rgba(255, 255, 255, 0.08);
+        }
+        
+        .jailbreak-btn:active {
+            transform: translateY(-1px);
+        }
+        
+        .jailbreak-btn:disabled {
+            background: linear-gradient(45deg, #1a1a1a, #2a2a2a);
+            cursor: not-allowed;
+            box-shadow: none;
+            opacity: 0.7;
+        }
+        
+        .spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 10px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .progress-container {
+            margin: 25px 0;
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, #4a4a4a, #6a6a6a);
+            width: 0%;
+            border-radius: 20px;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .progress::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.2),
+                transparent
+            );
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .log-container {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 15px;
+            padding: 20px;
+            height: 220px;
+            overflow-y: auto;
+            font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Courier New', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: none;
+            animation: slideUp 0.5s ease-out;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .log-container::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .log-container::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 3px;
+        }
+        
+        .log-container::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+        }
+        
+        .log-entry {
+            margin-bottom: 8px;
+            color: rgba(255, 255, 255, 0.6);
+            opacity: 0;
+            animation: typewriter 0.3s ease-out forwards;
+        }
+        
+        @keyframes typewriter {
+            from {
+                opacity: 0;
+                transform: translateX(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .log-entry.success {
+            color: #4ade80;
+        }
+        
+        .log-entry.error {
+            color: #f87171;
+        }
+        
+        .log-entry.warning {
+            color: #fbbf24;
+        }
+        
+        .footer {
+            margin-top: 35px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            animation: fadeIn 1s ease-out 1.4s both;
+        }
+        
+        .version {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(30, 30, 30, 0.8);
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: fadeInDown 1s ease-out 0.6s both;
+        }
+        
+        .save-indicator {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(30, 30, 30, 0.9);
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #4ade80;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(74, 222, 128, 0.3);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+        }
+        
+        .save-indicator.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Free Fire Cheat Menu Styles */
+        .cheat-menu {
+            display: none;
+            width: 100%;
+            max-width: 420px;
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        .cheat-header {
+            text-align: center;
+            margin-bottom: 35px;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+        
+        .cheat-header h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #3a3a3a, #5a5a5a, #3a3a3a);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            animation: gradientShift 4s ease-in-out infinite;
+        }
+        
+        .cheat-section {
+            background: rgba(30, 30, 30, 0.6);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+            transition: all 0.3s ease;
+        }
+        
+        .cheat-section:hover {
+            background: rgba(40, 40, 40, 0.6);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .cheat-section h3 {
+            color: #888;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        
+        .cheat-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .cheat-item:last-child {
+            border-bottom: none;
+        }
+        
+        .cheat-item:hover {
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+        
+        .cheat-name {
+            font-weight: 600;
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .toggle-switch {
+            position: relative;
+            width: 55px;
+            height: 28px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 34px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .toggle-switch.active {
+            background: linear-gradient(45deg, #4a4a4a, #6a6a6a);
+            box-shadow: 
+                0 0 20px rgba(255, 255, 255, 0.1),
+                inset 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .toggle-slider {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 22px;
+            height: 22px;
+            background: #fff;
+            border-radius: 50%;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .toggle-switch.active .toggle-slider {
+            transform: translateX(27px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+        }
+        
+        .apply-btn {
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(45deg, #2a2a2a, #3a3a3a);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 
+                0 4px 15px rgba(0, 0, 0, 0.4),
+                0 0 30px rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease-out 0.6s both;
+        }
+        
+        .apply-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+        
+        .apply-btn:hover::before {
+            left: 100%;
+        }
+        
+        .apply-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 
+                0 8px 25px rgba(0, 0, 0, 0.5),
+                0 0 40px rgba(255, 255, 255, 0.08);
+        }
+        
+        .status-message {
+            text-align: center;
+            padding: 18px;
+            border-radius: 15px;
+            margin-top: 25px;
+            display: none;
+            animation: slideUp 0.5s ease-out;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        
+        .status-message.success {
+            background: rgba(74, 222, 128, 0.1);
+            border: 1px solid rgba(74, 222, 128, 0.2);
+            color: #4ade80;
+            box-shadow: 0 0 20px rgba(74, 222, 128, 0.1);
+        }
+        
+        .status-message.error {
+            background: rgba(248, 113, 113, 0.1);
+            border: 1px solid rgba(248, 113, 113, 0.2);
+            color: #f87171;
+            box-shadow: 0 0 20px rgba(248, 113, 113, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="version">v2.1.1</div>
+    <div class="save-indicator" id="save-indicator">✓ Settings Saved</div>
+    
+    <div class="container" id="jailbreak-container">
+        <div class="logo">
+            <h1>KARENSET V1</h1>
+            <p>Support iOS 16.0 - 26.0</p>
+        </div>
+        
+        <div class="device-info">
+            <h3>Device Information</h3>
+            <div class="info-row">
+                <span class="info-label">Device:</span>
+                <span class="info-value" id="device-model">
+                    <span class="device-icon" id="device-icon"></span>
+                    <span id="device-name"></span>
+                </span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">iOS Version:</span>
+                <span class="info-value" id="ios-version"></span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Architecture:</span>
+                <span class="info-value" id="architecture"></span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Screen:</span>
+                <span class="info-value" id="screen-resolution"></span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Status:</span>
+                <span class="info-value" id="device-status">Failed To Read</span>
+            </div>
+        </div>
+        
+        <button class="jailbreak-btn" id="jailbreak-btn">
+            <span class="spinner" id="spinner"></span>
+            <span id="btn-text">Read Device Data</span>
+        </button>
+        
+        <div class="progress-container" id="progress-container">
+            <div class="progress-bar">
+                <div class="progress" id="progress"></div>
+            </div>
+            <div class="log-container" id="log-container"></div>
+        </div>
+        
+        <div class="footer">
+            <p>© 2025 27karentzy DKK | VVIP Tools</p>
+        </div>
+    </div>
+    
+    <div class="container cheat-menu" id="cheat-menu">
+        <div class="cheat-header">
+            <h2>Free Fire</h2>
+            <p>iOS Cheat Menu</p>
+        </div>
+        
+        <div class="cheat-section">
+            <h3>Aim Configure</h3>
+            <div class="cheat-item">
+                <span class="cheat-name">AIMDRAG 70%</span>
+                <div class="toggle-switch" data-cheat="wallhack">
+                    <div class="toggle-slider"></div>
+                </div>
+            </div>
+            <div class="cheat-item">
+                <span class="cheat-name">ONESHOOT 89%</span>
+                <div class="toggle-switch" data-cheat="esp">
+                    <div class="toggle-slider"></div>
+                </div>
+            </div>
+            <div class="cheat-item">
+                <span class="cheat-name">AIMFOV 7%</span>
+                <div class="toggle-switch" data-cheat="radar">
+                    <div class="toggle-slider"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="cheat-section">
+            <h3>Server Configure</h3>
+            <div class="cheat-item">
+                <span class="cheat-name">Server Stability</span>
+                <div class="toggle-switch" data-cheat="aimbot">
+                    <div class="toggle-slider"></div>
+                </div>
+            </div>
+            <div class="cheat-item">
+                <span class="cheat-name">Auto Clear Traffic Server</span>
+                <div class="toggle-switch" data-cheat="norecoil">
+                    <div class="toggle-slider"></div>
+                </div>
+            </div>
+            <div class="cheat-item">
+                <span class="cheat-name">DDOS Defender</span>
+                <div class="toggle-switch" data-cheat="headshot">
+                    <div class="toggle-slider"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="cheat-section">
+            <h3>Cheat Bypass</h3>
+            <div class="cheat-item">
+                <span class="cheat-name">IOS Anti Ban</span>
+                <div class="toggle-switch" data-cheat="ammo">
+                    <div class="toggle-slider"></div>
+                </div>
+            </div>
+            <div class="cheat-item">
+                <span class="cheat-name">IOS Blacklist Defender</span>
+                <div class="toggle-switch" data-cheat="speed">
+                    <div class="toggle-slider"></div>
+                </div>
+            </div>
+            <div class="cheat-item">
+                <span class="cheat-name">IOS Non-Detect</span>
+                <div class="toggle-switch" data-cheat="fly">
+                    <div class="toggle-slider"></div>
+                </div>
+            </div>
+        </div>
+        
+        <button class="apply-btn" id="apply-btn">Apply All Settings To Free Fire</button>
+        
+        <div class="status-message" id="status-message"></div>
+        
+        <div class="footer">
+            <p>Safe Settings !</p>
+        </div>
+    </div>
+    
+    <script>
+        // Local Storage Manager
+        const StorageManager = {
+            save: function(key, value) {
+                try {
+                    localStorage.setItem(key, JSON.stringify(value));
+                    this.showSaveIndicator();
+                } catch (e) {
+                    console.error('Failed to save to localStorage:', e);
+                }
+            },
+            
+            load: function(key, defaultValue = null) {
+                try {
+                    const item = localStorage.getItem(key);
+                    return item ? JSON.parse(item) : defaultValue;
+                } catch (e) {
+                    console.error('Failed to load from localStorage:', e);
+                    return defaultValue;
+                }
+            },
+            
+            showSaveIndicator: function() {
+                const indicator = document.getElementById('save-indicator');
+                indicator.classList.add('show');
+                setTimeout(() => {
+                    indicator.classList.remove('show');
+                }, 2000);
+            }
+        };
+        
+        // Get real device information
+        function getRealDeviceInfo() {
+            const userAgent = navigator.userAgent;
+            const platform = navigator.platform;
+            const screen = {
+                width: window.screen.width,
+                height: window.screen.height,
+                availWidth: window.screen.availWidth,
+                availHeight: window.screen.availHeight,
+                colorDepth: window.screen.colorDepth,
+                pixelDepth: window.screen.pixelDepth
+            };
+            
+            let deviceName = "Unknown Device";
+            let deviceIcon = "📱";
+            let iosVersion = "Unknown";
+            let architecture = "Unknown";
+            
+            // Detect iOS devices
+            if (/iPhone/.test(userAgent)) {
+                deviceName = "iPhone";
+                deviceIcon = "📱";
+                
+                // Extract iOS version
+                const match = userAgent.match(/iPhone OS (\d+)_(\d+)(?:_(\d+))?/);
+                if (match) {
+                    iosVersion = `${match[1]}.${match[2]}` + (match[3] ? `.${match[3]}` : '');
+                }
+                
+                // Try to determine iPhone model based on screen resolution
+                if (screen.width === 390 && screen.height === 844) {
+                    deviceName = "iPhone 12/13 Pro";
+                } else if (screen.width === 414 && screen.height === 896) {
+                    deviceName = "iPhone 11 Pro Max / XS Max";
+                } else if (screen.width === 375 && screen.height === 812) {
+                    deviceName = "iPhone X / 11 Pro";
+                } else if (screen.width === 414 && screen.height === 736) {
+                    deviceName = "iPhone 8 Plus";
+                } else if (screen.width === 375 && screen.height === 667) {
+                    deviceName = "iPhone 8";
+                }
+                
+                architecture = "arm64";
+            } else if (/iPad/.test(userAgent)) {
+                deviceName = "iPad";
+                deviceIcon = "📲";
+                
+                // Extract iOS version
+                const match = userAgent.match(/CPU OS (\d+)_(\d+)(?:_(\d+))?/);
+                if (match) {
+                    iosVersion = `${match[1]}.${match[2]}` + (match[3] ? `.${match[3]}` : '');
+                }
+                
+                // Try to determine iPad model based on screen resolution
+                if (screen.width === 834 && screen.height === 1194) {
+                    deviceName = "iPad Pro 11-inch";
+                } else if (screen.width === 1024 && screen.height === 1366) {
+                    deviceName = "iPad Pro 12.9-inch";
+                } else if (screen.width === 810 && screen.height === 1080) {
+                    deviceName = "iPad Mini 6";
+                } else if (screen.width === 768 && screen.height === 1024) {
+                    deviceName = "iPad";
+                }
+                
+                architecture = "arm64";
+            } else if (/Macintosh/.test(userAgent) && 'ontouchend' in document) {
+                // This is likely an iPad running iPadOS 13+ in desktop mode
+                deviceName = "iPad (Desktop Mode)";
+                deviceIcon = "📲";
+                iosVersion = "13.0+";
+                architecture = "arm64";
+            } else if (/Macintosh/.test(userAgent)) {
+                deviceName = "Mac";
+                deviceIcon = "💻";
+                architecture = platform.includes("Intel") ? "x86_64" : "arm64";
+            } else if (/Android/.test(userAgent)) {
+                deviceName = "Android Device";
+                deviceIcon = "🤖";
+                architecture = "arm64";
+            } else if (/Windows/.test(userAgent)) {
+                deviceName = "Windows PC";
+                deviceIcon = "🖥️";
+                architecture = platform.includes("64") ? "x86_64" : "x86";
+            } else if (/Linux/.test(userAgent)) {
+                deviceName = "Linux PC";
+                deviceIcon = "🐧";
+                architecture = platform.includes("64") ? "x86_64" : "x86";
+            }
+            
+            return {
+                deviceName,
+                deviceIcon,
+                iosVersion,
+                architecture,
+                screen: `${screen.width} × ${screen.height} (${screen.colorDepth}-bit)`
+            };
+        }
+        
+        // Populate device information
+        const deviceInfo = getRealDeviceInfo();
+        document.getElementById('device-icon').textContent = deviceInfo.deviceIcon;
+        document.getElementById('device-name').textContent = deviceInfo.deviceName;
+        document.getElementById('ios-version').textContent = deviceInfo.iosVersion;
+        document.getElementById('architecture').textContent = deviceInfo.architecture;
+        document.getElementById('screen-resolution').textContent = deviceInfo.screen;
+        
+        // Jailbreak Process Simulation
+        const jailbreakBtn = document.getElementById('jailbreak-btn');
+        const spinner = document.getElementById('spinner');
+        const btnText = document.getElementById('btn-text');
+        const progressContainer = document.getElementById('progress-container');
+        const progressBar = document.getElementById('progress');
+        const logContainer = document.getElementById('log-container');
+        const deviceStatus = document.getElementById('device-status');
+        const jailbreakContainer = document.getElementById('jailbreak-container');
+        const cheatMenu = document.getElementById('cheat-menu');
+        
+        const jailbreakSteps = [
+            { message: "Initializing reading process...", type: "info", progress: 5 },
+            { message: `Checking device compatibility: ${deviceInfo.deviceName}`, type: "info", progress: 10 },
+            { message: `Detected iOS version: ${deviceInfo.iosVersion}`, type: "info", progress: 15 },
+            { message: `Architecture: ${deviceInfo.architecture}`, type: "info", progress: 20 },
+            { message: "Device compatible for the cheat", type: "success", progress: 25 },
+            { message: "Exploiting kernel vulnerability...", type: "info", progress: 35 },
+            { message: "Patching amfid...", type: "info", progress: 45 },
+            { message: "Remounting rootfs as read/write...", type: "info", progress: 55 },
+            { message: "Installing bootstrap...", type: "info", progress: 65 },
+            { message: "Setting up IPA Substrate...", type: "info", progress: 75 },
+            { message: "Installing FF IPA...", type: "info", progress: 85 },
+            { message: "Configuring system...", type: "info", progress: 95 },
+            { message: "Reading Device completed successfully!", type: "success", progress: 100 }
+        ];
+        
+        // Load saved state on page load
+        function loadSavedState() {
+            const isJailbroken = StorageManager.load('dopamine_jailbroken', false);
+            const savedCheats = StorageManager.load('dopamine_cheats', {});
+            
+            if (isJailbroken) {
+                // Show cheat menu
+                jailbreakContainer.style.display = 'none';
+                cheatMenu.style.display = 'block';
+                deviceStatus.textContent = "Succesfully Reading Device";
+                deviceStatus.style.color = "#4ade80";
+                
+                // Restore cheat toggles
+                Object.keys(savedCheats).forEach(cheatName => {
+                    const toggle = document.querySelector(`[data-cheat="${cheatName}"]`);
+                    if (toggle && savedCheats[cheatName]) {
+                        toggle.classList.add('active');
+                    }
+                });
+            }
+        }
+        
+        // Save cheat states
+        function saveCheatStates() {
+            const cheats = {};
+            document.querySelectorAll('.toggle-switch').forEach(toggle => {
+                cheats[toggle.dataset.cheat] = toggle.classList.contains('active');
+            });
+            StorageManager.save('dopamine_cheats', cheats);
+        }
+        
+        jailbreakBtn.addEventListener('click', function() {
+            jailbreakBtn.disabled = true;
+            spinner.style.display = 'inline-block';
+            btnText.textContent = "Reading...";
+            progressContainer.style.display = 'block';
+            logContainer.style.display = 'block';
+            
+            let stepIndex = 0;
+            
+            const interval = setInterval(() => {
+                if (stepIndex < jailbreakSteps.length) {
+                    const step = jailbreakSteps[stepIndex];
+                    
+                    // Update progress bar
+                    progressBar.style.width = step.progress + '%';
+                    
+                    // Add log entry with animation
+                    const logEntry = document.createElement('div');
+                    logEntry.className = `log-entry ${step.type}`;
+                    logEntry.textContent = `[${new Date().toLocaleTimeString()}] ${step.message}`;
+                    logContainer.appendChild(logEntry);
+                    
+                    // Auto-scroll to bottom
+                    logContainer.scrollTop = logContainer.scrollHeight;
+                    
+                    stepIndex++;
+                } else {
+                    clearInterval(interval);
+                    
+                    // Update device status with animation
+                    deviceStatus.textContent = "Succesfully Reading Device";
+                    deviceStatus.style.color = "#4ade80";
+                    deviceStatus.style.animation = 'pulse 1s ease-out';
+                    
+                    // Save jailbreak status
+                    StorageManager.save('dopamine_jailbroken', true);
+                    
+                    // Show completion message
+                    setTimeout(() => {
+                        const logEntry = document.createElement('div');
+                        logEntry.className = 'log-entry success';
+                        logEntry.textContent = `[${new Date().toLocaleTimeString()}] Redirecting to Free Fire cheat menu...`;
+                        logContainer.appendChild(logEntry);
+                        
+                        // Redirect to cheat menu after delay
+                        setTimeout(() => {
+                            jailbreakContainer.style.animation = 'fadeOut 0.5s ease-out';
+                            setTimeout(() => {
+                                jailbreakContainer.style.display = 'none';
+                                cheatMenu.style.display = 'block';
+                            }, 500);
+                        }, 1500);
+                    }, 1000);
+                }
+            }, 800);
+        });
+        
+        // Cheat Menu Functionality
+        const toggleSwitches = document.querySelectorAll('.toggle-switch');
+        const applyBtn = document.getElementById('apply-btn');
+        const statusMessage = document.getElementById('status-message');
+        
+        toggleSwitches.forEach(toggle => {
+            toggle.addEventListener('click', function() {
+                this.classList.toggle('active');
+                
+                // Auto-save cheat states
+                saveCheatStates();
+                
+                // Add ripple effect
+                const ripple = document.createElement('span');
+                ripple.style.position = 'absolute';
+                ripple.style.width = '100%';
+                ripple.style.height = '100%';
+                ripple.style.background = 'rgba(255, 255, 255, 0.2)';
+                ripple.style.borderRadius = '50%';
+                ripple.style.transform = 'scale(0)';
+                ripple.style.animation = 'ripple 0.6s ease-out';
+                this.appendChild(ripple);
+                
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+        
+        applyBtn.addEventListener('click', function() {
+            const activeCheats = [];
+            
+            toggleSwitches.forEach(toggle => {
+                if (toggle.classList.contains('active')) {
+                    activeCheats.push(toggle.dataset.cheat);
+                }
+            });
+            
+            if (activeCheats.length === 0) {
+                showStatusMessage("Please select at least one cheat!", "error");
+                return;
+            }
+            
+            // Simulate applying cheats
+            applyBtn.disabled = true;
+            applyBtn.textContent = "Applying...";
+            
+            setTimeout(() => {
+                showStatusMessage(`Successfully applied ${activeCheats.length} cheats! Launch Free FIre 5 Minutes After This.`, "success");
+                applyBtn.disabled = false;
+                applyBtn.textContent = "Apply Cheats";
+            }, 2000);
+        });
+        
+        function showStatusMessage(message, type) {
+            statusMessage.textContent = message;
+            statusMessage.className = `status-message ${type}`;
+            statusMessage.style.display = 'block';
+            
+            setTimeout(() => {
+                statusMessage.style.animation = 'fadeOut 0.5s ease-out';
+                setTimeout(() => {
+                    statusMessage.style.display = 'none';
+                    statusMessage.style.animation = '';
+                }, 500);
+            }, 5000);
+        }
+        
+        // Add pulse animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes pulse {
+                0% { transform: scale(1); }
+                50% { transform: scale(1.1); }
+                100% { transform: scale(1); }
+            }
+            
+            @keyframes fadeOut {
+                from { opacity: 1; }
+                to { opacity: 0; }
+            }
+            
+            @keyframes ripple {
+                to {
+                    transform: scale(2);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Initialize saved state on page load
+        loadSavedState();
+    </script>
+</body>
+</html>
